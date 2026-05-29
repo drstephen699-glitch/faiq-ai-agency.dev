@@ -458,13 +458,28 @@ function init3DScene() {
         }
     });
 
+    // Dynamic Camera Distance adjustment based on aspect ratio (prevents clipping on mobile screen)
+    function adjustCameraDistance() {
+        const aspect = container.clientWidth / container.clientHeight;
+        if (aspect < 1.0) {
+            // Mobile portrait: scale distance back to fit entire globe system
+            camera.position.z = Math.min(7.0, (4.8 / aspect) * 0.82);
+        } else {
+            camera.position.z = 4.8;
+        }
+    }
+
     // Resize Handler
     window.addEventListener('resize', () => {
         if (!container.clientWidth || !container.clientHeight) return;
         camera.aspect = container.clientWidth / container.clientHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(container.clientWidth, container.clientHeight);
+        adjustCameraDistance();
     });
+
+    // Initial scale call
+    adjustCameraDistance();
 
     // Frame animations loop
     let time = 0;
