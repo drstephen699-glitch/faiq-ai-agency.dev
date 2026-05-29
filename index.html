@@ -43,9 +43,11 @@
         }
 
         .hero-visual {
-            display: flex;
-            justify-content: center;
+            display: block;
             position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
         }
 
         .hero-visual img {
@@ -217,8 +219,8 @@
                             <a href="services.html" class="btn btn-secondary" id="hero-cta-explore">Our Expertise</a>
                         </div>
                     </div>
-                    <div class="hero-visual" style="height: 450px; overflow: visible;">
-                        <div class="float-slow tilt-target" id="hero-3d-container" style="width: 100%; height: 100%; position: relative; z-index: 5;">
+                    <div class="hero-visual" style="height: 450px; overflow: visible; width: 100%;">
+                        <div class="float-slow tilt-target" id="hero-3d-container" style="width: 100%; height: 100%; min-height: 400px; position: relative; z-index: 5;">
                             <!-- Three.js Canvas mounts here -->
                         </div>
                     </div>
@@ -388,7 +390,7 @@
         <section class="section-light" id="value-prop">
             <div class="divider-angle-top"></div>
             <div class="container" style="padding: 40px 0;">
-                <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;">
+                <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;" id="value-prop-grid">
                     <div>
                         <h2 class="title-tech" style="font-size: 2.8rem; margin-bottom: 24px; color: var(--color-text-dark);">WE MERGE CREATIVE GENIUS WITH ARTIFICIAL INTELLIGENCE</h2>
                         <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px;">At Faiq AI Agency, we don't build generic designs. We audit search metrics, automate conversion loops, and utilize deep rendering stacks to ensure your brand's digital presence commands respect. Our work sits at the intersection of aesthetic luxury and technical dominance.</p>
@@ -443,7 +445,7 @@
             <p style="max-width: 500px; font-size: 0.9rem; margin-top: 10px;">Faiq AI Agency © 2026. Custom design engineered for maximum digital conversion. All rights reserved.</p>
         </div>
         <div class="footer-bottom">
-            Designed and Developed by Faiq AI Agency.
+            Designed and Developed by Faiq AI Agency along with Faiq Awaan.
         </div>
     </footer>
 

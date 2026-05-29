@@ -313,13 +313,16 @@ function init3DScene() {
         return;
     }
 
+    const w = container.clientWidth || 375;
+    const h = container.clientHeight || 400;
+
     // Set up Scene, Camera, Renderer
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 1000);
     camera.position.set(0, 0, 4.8);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
@@ -458,9 +461,26 @@ function init3DScene() {
         }
     });
 
+    // Touch Event tracking to enable mobile interactive tilt
+    window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+            const touch = e.touches[0];
+            const rect = container.getBoundingClientRect();
+            const relX = touch.clientX - rect.left;
+            const relY = touch.clientY - rect.top;
+            
+            if (relX >= -100 && relX <= container.clientWidth + 100 && relY >= -100 && relY <= container.clientHeight + 100) {
+                mouse.targetX = (relX / container.clientWidth) * 2 - 1;
+                mouse.targetY = -(relY / container.clientHeight) * 2 + 1;
+            }
+        }
+    }, { passive: true });
+
     // Dynamic Camera Distance adjustment based on aspect ratio (prevents clipping on mobile screen)
     function adjustCameraDistance() {
-        const aspect = container.clientWidth / container.clientHeight;
+        const w = container.clientWidth || 375;
+        const h = container.clientHeight || 400;
+        const aspect = w / h;
         if (aspect < 1.0) {
             // Mobile portrait: scale distance back to fit entire globe system
             camera.position.z = Math.min(7.0, (4.8 / aspect) * 0.82);
@@ -471,10 +491,11 @@ function init3DScene() {
 
     // Resize Handler
     window.addEventListener('resize', () => {
-        if (!container.clientWidth || !container.clientHeight) return;
-        camera.aspect = container.clientWidth / container.clientHeight;
+        const w = container.clientWidth || 375;
+        const h = container.clientHeight || 400;
+        camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setSize(w, h);
         adjustCameraDistance();
     });
 
